@@ -4,7 +4,7 @@ An AI powered career development platform for students. It turns a student's pro
 
 ## 🎥 Demo video
 
-**Screen recording of the working project:** [PASTE YOUR GOOGLE DRIVE LINK HERE]
+**Screen recording of the working project:** (https://drive.google.com/file/d/1kbgD6T5C12tmcq1cHtJ9zq9kMjJXJs0x/view)
 
 ## Features
 

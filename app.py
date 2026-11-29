@@ -7,6 +7,7 @@ All AI answers come from Google Gemini and are built from the student's own prof
 import json
 import os
 import re
+import time
 from pathlib import Path
 
 import pandas as pd
@@ -26,7 +27,7 @@ SAVE_LOCALLY = os.getenv("SAVE_LOCALLY", "").lower() == "true"
 # The first model that works is used. Set GEMINI_MODEL in .env to force one.
 MODELS = [
     m
-    for m in [os.getenv("GEMINI_MODEL"), "gemini-2.5-flash", "gemini-3.5-flash", "gemini-3-flash-preview"]
+    for m in [os.getenv("GEMINI_MODEL"), "gemini-2.5-flash", "gemini-3.5-flash", "gemini-2.5-flash-lite"]
     if m
 ]
 YEARS = ["1st year", "2nd year", "3rd year", "4th year", "Graduate"]
@@ -128,14 +129,16 @@ def ask_ai(prompt):
         response_mime_type="application/json",
         temperature=0.7,
     )
-    last_error = None
+    errors = []
     for model in MODELS:
-        try:
-            response = client.models.generate_content(model=model, contents=prompt, config=config)
-            return parse_json(response.text)
-        except Exception as e:  # try the next model
-            last_error = e
-    st.error(f"The AI request failed: {last_error}")
+        for attempt in range(2):  # one retry helps with temporary Google errors
+            try:
+                response = client.models.generate_content(model=model, contents=prompt, config=config)
+                return parse_json(response.text)
+            except Exception as e:
+                errors.append(f"{model}: {str(e)[:250]}")
+                time.sleep(2)
+    st.error("The AI request failed.\n\n" + "\n\n".join(errors))
     return None
 
 
