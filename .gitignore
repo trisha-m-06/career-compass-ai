@@ -1,0 +1,10 @@
+# Secrets - never upload these
+.env
+.streamlit/secrets.toml
+
+# Local data and caches
+data/
+__pycache__/
+*.pyc
+.venv/
+venv/
