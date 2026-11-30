@@ -2,6 +2,10 @@
 
 An AI powered career development platform for students. It turns a student's profile (year, interests, skills, goal and available time) into career suggestions, a skill-gap analysis, a personalised study roadmap, project ideas and a progress dashboard.
 
+## 🚀 Live app
+
+**Try it here:** https://career-compass-ai-hack.streamlit.app/
+
 ## 🎥 Demo video
 
 **Screen recording of the working project:** (https://drive.google.com/file/d/1kbgD6T5C12tmcq1cHtJ9zq9kMjJXJs0x/view)
